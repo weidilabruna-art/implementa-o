@@ -168,44 +168,130 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<div class="elementor-element elementor-element-d567e13 e-con-full e-flex e-con e-child" data-id="d567e13" data-element_type="container"></div>
 					</div>
 				</div>
-		<div class="elementor-element elementor-element-a98d496 e-flex e-con-boxed e-con e-parent" data-id="a98d496" data-element_type="container" data-settings="{" background_background":"classic"}"="">
-					<div class="e-con-inner">
-		<div class="elementor-element elementor-element-9e47bfc e-con-full e-flex e-con e-child" data-id="9e47bfc" data-element_type="container">
-		<div class="elementor-element elementor-element-fe04f85 e-con-full e-flex e-con e-child" data-id="fe04f85" data-element_type="container">
-				<div class="elementor-element elementor-element-fdfd2b8 elementor-view-default elementor-widget elementor-widget-icon" data-id="fdfd2b8" data-element_type="widget" data-widget_type="icon.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-icon-wrapper">
-			<div class="elementor-icon">
-			<svg aria-hidden="true" class="e-font-icon-svg e-fas-street-view" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M367.9 329.76c-4.62 5.3-9.78 10.1-15.9 13.65v22.94c66.52 9.34 112 28.05 112 49.65 0 30.93-93.12 56-208 56S48 446.93 48 416c0-21.6 45.48-40.3 112-49.65v-22.94c-6.12-3.55-11.28-8.35-15.9-13.65C58.87 345.34 0 378.05 0 416c0 53.02 114.62 96 256 96s256-42.98 256-96c0-37.95-58.87-70.66-144.1-86.24zM256 128c35.35 0 64-28.65 64-64S291.35 0 256 0s-64 28.65-64 64 28.65 64 64 64zm-64 192v96c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-96c17.67 0 32-14.33 32-32v-96c0-26.51-21.49-48-48-48h-11.8c-11.07 5.03-23.26 8-36.2 8s-25.13-2.97-36.2-8H208c-26.51 0-48 21.49-48 48v96c0 17.67 14.33 32 32 32z"></path></svg>			</div>
-		</div>
-						</div>
+		<section class="scenarios-section" id="cenarios" aria-labelledby="cenarios-heading">
+			<style>
+				.scenarios-section {
+					background-color: #ffffff;
+					padding: 88px 24px;
+					width: 100%;
+					box-sizing: border-box;
+				}
+				.scenarios-container {
+					max-width: 1140px;
+					margin: 0 auto;
+				}
+				.scenarios-title {
+					color: #111111;
+					text-align: center;
+					font-size: clamp(1.75rem, 3vw, 2.35rem);
+					font-weight: 700;
+					line-height: 1.25;
+					letter-spacing: -0.02em;
+					margin: 0 auto 48px;
+					max-width: 680px;
+				}
+				.scenarios-grid {
+					display: grid;
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+					gap: 24px;
+				}
+				.scenario-card {
+					background-color: #161616;
+					color: #f5f5f5;
+					border-radius: 16px;
+					padding: 36px 28px;
+					border: 1px solid rgba(255, 255, 255, 0.08);
+					box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 24px;
+					opacity: 0;
+					transform: translateY(24px);
+					transition:
+						opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+						transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+						box-shadow 0.3s ease,
+						border-color 0.3s ease,
+						background-color 0.3s ease;
+				}
+				.scenario-card.is-visible {
+					opacity: 1;
+					transform: translateY(0);
+				}
+				.scenario-card:nth-child(1) { transition-delay: 0.05s, 0.05s, 0s, 0s, 0s; }
+				.scenario-card:nth-child(2) { transition-delay: 0.18s, 0.18s, 0s, 0s, 0s; }
+				.scenario-card:nth-child(3) { transition-delay: 0.31s, 0.31s, 0s, 0s, 0s; }
+				@media (hover: hover) {
+					.scenario-card.is-visible:hover {
+						transform: translateY(-6px);
+						background-color: #1c1c1c;
+						border-color: rgba(255, 255, 255, 0.22);
+						box-shadow: 0 20px 42px rgba(0, 0, 0, 0.16);
+					}
+					.scenario-card.is-visible:hover .scenario-number {
+						transform: scale(1.06);
+					}
+				}
+				.scenario-number {
+					width: 42px;
+					height: 42px;
+					border-radius: 9999px;
+					background-color: #f4f4f4;
+					color: #111111;
+					font-size: 1.05rem;
+					font-weight: 700;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					flex-shrink: 0;
+					transition: transform 0.3s ease;
+				}
+				.scenario-text {
+					margin: 0;
+					font-size: 1.05rem;
+					line-height: 1.65;
+					color: #e8e8e8;
+					font-weight: 400;
+				}
+				@media (max-width: 960px) {
+					.scenarios-grid {
+						grid-template-columns: 1fr;
+						gap: 18px;
+					}
+					.scenarios-section {
+						padding: 64px 20px;
+					}
+					.scenarios-title {
+						margin-bottom: 36px;
+					}
+				}
+				@media (prefers-reduced-motion: reduce) {
+					.scenario-card {
+						opacity: 1;
+						transform: none;
+						transition: none;
+					}
+				}
+			</style>
+			<div class="scenarios-container">
+				<h2 class="scenarios-title" id="cenarios-heading">Provavelmente você está em um desses cenários:</h2>
+				<div class="scenarios-grid">
+					<article class="scenario-card">
+						<span class="scenario-number" aria-hidden="true">1</span>
+						<p class="scenario-text">Sabe que seu conhecimento vale muito, mas ainda não conseguiu transformá-lo em um negócio digital.</p>
+					</article>
+					<article class="scenario-card">
+						<span class="scenario-number" aria-hidden="true">2</span>
+						<p class="scenario-text">Já tem um curso ou mentoria, mas as vendas não são constantes e você não sabe o que precisa mudar para finalmente escalar.</p>
+					</article>
+					<article class="scenario-card">
+						<span class="scenario-number" aria-hidden="true">3</span>
+						<p class="scenario-text">Tem a agenda cheia e ganha bem, mas percebe que está preso(a) à própria rotina e busca mais liberdade.</p>
+					</article>
 				</div>
-				<div class="elementor-element elementor-element-be1295c elementor-widget elementor-widget-heading" data-id="be1295c" data-element_type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default">Provavelmente você está <span class="mobile-break"><br></span>em um desses cenários:</h2>				</div>
-				</div>
-				<div class="elementor-element elementor-element-e838adb elementor-widget__width-initial elementor-widget elementor-widget-icon-box" data-id="e838adb" data-element_type="widget" data-widget_type="icon-box.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-icon-box-wrapper">
-
-			
-						<div class="elementor-icon-box-content">
-
-				
-									<p class="elementor-icon-box-description">
-– Sabe que seu conhecimento vale muito, mas ainda não conseguiu transformá-lo em um negócio digital.<br><br>
-– Já tem um curso ou mentoria, mas as vendas não são constantes e você não sabe o que precisa mudar para finalmente escalar.<br><br>
-– Tem a agenda cheia e ganha bem, mas percebe que está preso(a) à própria rotina e busca mais liberdade.					</p>
-				
 			</div>
-			
-		</div>
-						</div>
-				</div>
-				</div>
-				</div>
-					</div>
-				</div>
+		</section>
 		<div class="elementor-element elementor-element-20fdd21 e-flex e-con-boxed e-con e-parent" data-id="20fdd21" data-element_type="container" data-settings="{" background_background":"classic"}"="">
 					<div class="e-con-inner">
 		<div class="elementor-element elementor-element-6bc5b5e e-flex e-con-boxed e-con e-child" data-id="6bc5b5e" data-element_type="container">
@@ -718,4 +804,23 @@ document.addEventListener('submit', async function(e) {
 });
 </script>
 
+<script>
+(function() {
+  var cards = document.querySelectorAll('.scenario-card');
+  if (!cards.length) return;
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach(function(card) { card.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries, obs) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(function(card) { observer.observe(card); });
+})();
+</script>
 </body></html><!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me --><!-- Vercel Force Deploy -->
