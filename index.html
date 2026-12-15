@@ -168,7 +168,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<div class="elementor-element elementor-element-d567e13 e-con-full e-flex e-con e-child" data-id="d567e13" data-element_type="container"></div>
 					</div>
 				</div>
-		<div class="elementor-element elementor-element-a98d496 e-flex e-con-boxed e-con e-parent" data-id="a98d496" data-element_type="container" data-settings="{" background_background":"classic"}"="" style="background-color: #ffffff;">
+		<div class="hero-scroll-arrow-wrap">
+			<style>
+				.hero-scroll-arrow-wrap {
+					position: relative;
+					z-index: 20;
+					display: flex;
+					justify-content: center;
+					height: 0;
+					pointer-events: none;
+				}
+				.hero-scroll-arrow {
+					pointer-events: auto;
+					width: 48px;
+					height: 48px;
+					border-radius: 9999px;
+					background-color: #161616;
+					color: #ffffff;
+					border: 2px solid #ffffff;
+					box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					text-decoration: none;
+					transform: translateY(-50%);
+					animation: heroArrowFloat 2.4s ease-in-out infinite;
+					transition: background-color 0.25s ease, box-shadow 0.25s ease;
+				}
+				.hero-scroll-arrow:hover {
+					background-color: #262626;
+					box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+				}
+				.hero-scroll-arrow svg {
+					width: 20px;
+					height: 20px;
+					fill: currentColor;
+				}
+				@keyframes heroArrowFloat {
+					0%, 100% { transform: translateY(-50%); }
+					50% { transform: translateY(calc(-50% + 6px)); }
+				}
+				@media (prefers-reduced-motion: reduce) {
+					.hero-scroll-arrow { animation: none; }
+				}
+			</style>
+			<a href="#cenarios" class="hero-scroll-arrow" aria-label="Rolar para os cenários">
+				<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+					<path d="M12 4a1 1 0 0 1 1 1v11.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 1 1 1.414-1.414L11 16.586V5a1 1 0 0 1 1-1z"/>
+				</svg>
+			</a>
+		</div>
+		<div id="cenarios" class="elementor-element elementor-element-a98d496 e-flex e-con-boxed e-con e-parent" data-id="a98d496" data-element_type="container" data-settings="{" background_background":"classic"}"="" style="background-color: #ffffff;">
 					<div class="e-con-inner">
 		<div class="elementor-element elementor-element-9e47bfc e-con-full e-flex e-con e-child" data-id="9e47bfc" data-element_type="container">
 		<div class="elementor-element elementor-element-fe04f85 e-con-full e-flex e-con e-child" data-id="fe04f85" data-element_type="container">
